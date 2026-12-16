@@ -1,21 +1,18 @@
-import React, { useState } from 'react'
+import React, { useState } from "react";
+import { Navbar } from "./components/Navbar";
 
-function App() {
+const App = () => {
+  const [theam, settheam] = useState("Light");
 
-  const [count, setcount] = useState(0)  
-
-  function increment (){
-    setcount(count + 1)
-  }
-
+  const getdata = (newtheam) => {
+    settheam(newtheam);
+  };
   return (
     <div>
-         <h1>{count}</h1>
-         <button onClick={()=>{
-          increment()
-         }}>Increment</button>
+      <h1 className="text-4xl font-semibold">Theam is {theam} </h1>
+      <Navbar getdata={getdata} />
     </div>
-  )
-}
+  );
+};
 
-export default App
+export default App;
